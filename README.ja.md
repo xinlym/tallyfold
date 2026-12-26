@@ -6,9 +6,9 @@ TallyFold は梱包明細と実際に届いた品物をオフラインで照合�
 
 [Windows x64](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/TallyFold-windows-x64.zip) · [macOS Apple Silicon](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/TallyFold-macos-arm64.zip) · [macOS Intel](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/TallyFold-macos-x64.zip) · [Android](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/TallyFold-android.apk) · [SHA256SUMS](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/SHA256SUMS)
 
-![デスクトップ版で入荷予定と入荷実績を照合し、品名ごとの不足数を表示した画面](docs/desktop.png)
+![デスクトップ版の不足の内訳に Bolt が 1 点、Seal が 2 点表示された画面](docs/screens/ja/desktop.png)
 
-<img src="docs/android.png" width="260" alt="Android 版 TallyFold で入荷数を確認する画面">
+<img src="docs/screens/ja/android.png" width="260" alt="Android 版の起動直後の画面。入荷予定と入荷実績はどちらも空欄">
 
 ## インストール
 
@@ -48,9 +48,9 @@ Seal
 Clip
 ```
 
-<img src="docs/step-1.png" width="760" alt="簡体字中国語の画面で入荷予定に 6 点、入荷実績に 4 点を入力し、まだ照合していない状態">
+<img src="docs/screens/ja/step-1.png" width="760" alt="入荷予定に 6 点、入荷実績に 4 点を入力した照合前の画面">
 
-照合する前に、左右の欄に 1 行につき 1 点ずつ入力します（画面は簡体字中国語）。
+入荷予定の 6 点と実際に届いた 4 点を、それぞれの欄に 1 行につき 1 点ずつ入力します。
 
 結果は **一致 3 点、不足 3 点、超過 1 点** です。不足しているのは `Bolt` が 1 点、`Seal` が 2 点なので、不足の内訳は 2 行です。「**不足分をコピー**」を押すと、次の 3 行をそのまま仕入先への連絡に使えます。
 
@@ -62,9 +62,9 @@ Seal
 
 「**超過分をコピー**」でコピーされるのは `Clip` の 1 行だけです。
 
-<img src="docs/step-2.png" width="760" alt="簡体字中国語の画面で一致 3 点、不足 3 点、超過 1 点と表示され、超過の内訳に Clip が 1 点ある状態">
+<img src="docs/screens/ja/step-2.png" width="760" alt="一致 3 点、不足 3 点、超過 1 点と表示され、超過の内訳に Clip が 1 点ある画面">
 
-「照合」を押して「超過」を選ぶと、Clip が 1 点多く届いたことがわかります（画面は簡体字中国語）。
+「照合」を押して「超過」を選ぶと、Clip が 1 点多く届いたことがわかります。
 
 ## よくある質問
 

@@ -6,9 +6,9 @@ TallyFold compares a packing slip with what arrived, counts missing and extra un
 
 [Windows x64](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/TallyFold-windows-x64.zip) · [macOS Apple Silicon](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/TallyFold-macos-arm64.zip) · [macOS Intel](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/TallyFold-macos-x64.zip) · [Android](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/TallyFold-android.apk) · [SHA256SUMS](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/SHA256SUMS)
 
-![Desktop view showing the packing slip, received items and missing quantities](docs/desktop.png)
+![Desktop view showing one missing Bolt and two missing Seals](docs/screens/en/desktop.png)
 
-<img src="docs/android.png" width="260" alt="Checking a delivery in TallyFold on Android">
+<img src="docs/screens/en/android.png" width="260" alt="TallyFold on Android at startup with empty Expected and Received lists">
 
 ## Install TallyFold
 
@@ -48,9 +48,9 @@ Seal
 Clip
 ```
 
-<img src="docs/step-1.png" width="760" alt="Simplified Chinese interface with six expected units and four received units entered before comparison">
+<img src="docs/screens/en/step-1.png" width="760" alt="Six units in Expected and four in Received before comparison">
 
-Enter one unit per line in each list before choosing Compare (Simplified Chinese interface).
+Enter the six expected units and the four received units, one per line.
 
 The totals are **3 matched, 3 missing and 1 extra**. The two missing rows show `Bolt` × 1 and `Seal` × 2. **Copy missing** gives you three lines you can send to the supplier.
 
@@ -62,9 +62,9 @@ Seal
 
 **Copy extra** gives you one line, `Clip`.
 
-<img src="docs/step-2.png" width="760" alt="Simplified Chinese interface showing 3 matched, 3 missing and 1 extra, with Clip listed under Extra">
+<img src="docs/screens/en/step-2.png" width="760" alt="The Extra view lists one Clip, with totals of 3 matched, 3 missing and 1 extra">
 
-Choose Compare, then Extra to see the one extra Clip (Simplified Chinese interface).
+Choose Compare, then Extra to see the one extra Clip.
 
 ## Frequently asked questions
 

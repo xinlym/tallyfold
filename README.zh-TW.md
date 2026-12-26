@@ -6,9 +6,9 @@ TallyFold 可離線比對裝箱單與實際到貨數量，逐項列出短缺和�
 
 [Windows x64](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/TallyFold-windows-x64.zip) · [macOS Apple Silicon](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/TallyFold-macos-arm64.zip) · [macOS Intel](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/TallyFold-macos-x64.zip) · [Android](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/TallyFold-android.apk) · [SHA256SUMS](https://github.com/xinlym/tallyfold/releases/download/v1.0.0/SHA256SUMS)
 
-![桌面版比對應收與實收清單，列出各品項的短缺數量](docs/desktop.png)
+![桌面版的短缺明細顯示 Bolt 少 1 件、Seal 少 2 件](docs/screens/zh-TW/desktop.png)
 
-<img src="docs/android.png" width="260" alt="在 Android 手機上使用 TallyFold 清點到貨品項">
+<img src="docs/screens/zh-TW/android.png" width="260" alt="Android 版啟動畫面，應收與實收兩欄皆為空白">
 
 ## 下載後如何安裝？
 
@@ -48,9 +48,9 @@ Seal
 Clip
 ```
 
-<img src="docs/step-1.png" width="760" alt="簡體中文介面，應收欄已填入六件，實收欄已填入四件，尚未比對">
+<img src="docs/screens/zh-TW/step-1.png" width="760" alt="應收欄已填入六件，實收欄已填入四件，尚未比對">
 
-在兩欄逐行填入品名，每件一行。圖中是比對前的簡體中文介面。
+將應收的六件和實收的四件分別填入兩欄，每件一行。
 
 比對結果為**相符 3 件、短缺 3 件、多出 1 件**。短缺明細只有兩列，分別是 `Bolt` 少 1 件、`Seal` 少 2 件。按「**複製短缺項目**」會得到以下三行，可直接貼給供應商。
 
@@ -62,9 +62,9 @@ Seal
 
 按「**複製多出項目**」則只會複製一行 `Clip`。
 
-<img src="docs/step-2.png" width="760" alt="簡體中文介面顯示相符 3 件、短缺 3 件、多出 1 件，多出的品項是 Clip">
+<img src="docs/screens/zh-TW/step-2.png" width="760" alt="比對結果為相符 3 件、短缺 3 件、多出 1 件，多出明細列出 Clip 1 件">
 
-按「比對」後選取「多出」，即可看到多收到的 1 件 Clip（簡體中文介面）。
+按「比對」後選取「多出」，就能看到多出的 1 件 Clip。
 
 ## 常見問題
 
