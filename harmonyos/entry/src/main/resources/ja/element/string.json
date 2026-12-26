@@ -1,0 +1,16 @@
+{
+  "string": [
+    { "name": "clear", "value": "クリア" },
+    { "name": "hint", "value": "1 行に 1 点ずつ、数量分だけ入力します。大文字と小文字を区別します。" },
+    { "name": "expected", "value": "入荷予定" },
+    { "name": "received", "value": "入荷実績" },
+    { "name": "compare", "value": "照合" },
+    { "name": "matched", "value": "一致" },
+    { "name": "missing", "value": "不足" },
+    { "name": "extra", "value": "超過" },
+    { "name": "blank", "value": "どちらかのリストに品名を入力してください。" },
+    { "name": "too_long", "value": "このリストを 50,000 UTF-16 コード単位以内に短くしてください。" },
+    { "name": "all_match", "value": "すべて一致しました。" },
+    { "name": "preview_limit", "value": "先頭の 20 品目のみ表示しています。合計には全品目が含まれます。" }
+  ]
+}

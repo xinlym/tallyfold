@@ -1,0 +1,16 @@
+{
+  "string": [
+    { "name": "clear", "value": "清空" },
+    { "name": "hint", "value": "每行一件，多件请重复输入。区分大小写。" },
+    { "name": "expected", "value": "应收" },
+    { "name": "received", "value": "实收" },
+    { "name": "compare", "value": "核对" },
+    { "name": "matched", "value": "匹配" },
+    { "name": "missing", "value": "缺少" },
+    { "name": "extra", "value": "多收" },
+    { "name": "blank", "value": "请在任一清单中输入物品。" },
+    { "name": "too_long", "value": "请将这份清单缩短至 50,000 个 UTF-16 代码单元以内。" },
+    { "name": "all_match", "value": "全部相符。" },
+    { "name": "preview_limit", "value": "仅显示前 20 个名称，统计包含全部物品。" }
+  ]
+}

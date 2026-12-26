@@ -1,0 +1,108 @@
+name: HarmonyOS pilot
+
+on:
+  push:
+    branches: [ci/harmonyos-pilot]
+    paths:
+      - 'harmonyos/**'
+      - '.github/workflows/harmonyos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.repository == 'xinlym/tallyfold' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Test Slip with the runner's Node.js
+        run: node --experimental-strip-types --test harmonyos/tests/slip.test.mjs
+
+      - name: Verify the tool archive and build unsigned debug packages
+        working-directory: harmonyos
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Third-party GitHub mirror. The digest is from GitHub, not Huawei.
+          archive="$RUNNER_TEMP/commandline-tools-linux-x64-6.1.1.300.zip"
+          curl --fail --location --retry 2 --output "$archive" \
+            https://github.com/isaced/setup-ohos/releases/download/v1/commandline-tools-linux-x64-6.1.1.300.zip
+          echo "fd90290ddc9acc3858260c1457477fcb631479692992ffd284e6798684672e65  $archive" | sha256sum --check -
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          npm install --prefix "$RUNNER_TEMP/pnpm" --ignore-scripts --no-audit --no-fund pnpm@8.13.1
+
+          export DEVECO_ROOT="$RUNNER_TEMP/command-line-tools"
+          export DEVECO_NODE_HOME="$DEVECO_ROOT/tool/node" NODE_HOME="$DEVECO_ROOT/tool/node"
+          export DEVECO_SDK_HOME="$DEVECO_ROOT/sdk" HOS_SDK_HOME="$DEVECO_ROOT/sdk"
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$DEVECO_ROOT/bin:$NODE_HOME/bin:$RUNNER_TEMP/pnpm/node_modules/.bin:$JAVA_HOME/bin:$PATH"
+          ohpm install
+          hvigorw assembleHap --mode module -p module=entry@default -p product=default -p buildMode=debug --no-daemon
+          hvigorw assembleApp --mode project -p product=default -p buildMode=debug --no-daemon
+
+      - name: Check both archives and stage only the selected packages
+        working-directory: harmonyos
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import io, json, os, shutil, zipfile
+          from pathlib import Path
+
+          def select(folder, suffix):
+              files = list(Path(folder).rglob('*.' + suffix))
+              if len(files) != 1 or not files[0].name.endswith('-unsigned.' + suffix):
+                  raise ValueError(f'Expected one unsigned {suffix} in {folder}, found {files}')
+              return files[0]
+
+          def check_crc(package):
+              bad = package.testzip()
+              if bad is not None:
+                  raise ValueError(f'Bad ZIP CRC for {bad}')
+
+          def check_hap(source):
+              with zipfile.ZipFile(source) as hap:
+                  check_crc(hap)
+                  manifest = json.loads(hap.read('module.json'))
+                  module = manifest['module']
+                  if manifest['app']['bundleName'] != 'com.xinlym.tallyfold':
+                      raise ValueError('Unexpected bundle name')
+                  if module['name'] != 'entry' or module['type'] != 'entry' or module.get('requestPermissions'):
+                      raise ValueError('Expected an entry module without requested permissions')
+                  if not hap.getinfo('ets/modules.abc').file_size:
+                      raise ValueError('Empty Ark bytecode')
+
+          hap = select('entry/build/default/outputs', 'hap')
+          app = select('build/outputs', 'app')
+          check_hap(hap)
+          with zipfile.ZipFile(app) as pack:
+              check_crc(pack)
+              embedded, = [name for name in pack.namelist() if name.endswith('.hap')]
+              check_hap(io.BytesIO(pack.read(embedded)))
+
+          out = Path(os.environ['RUNNER_TEMP']) / 'tallyfold-unsigned'
+          out.mkdir()
+          shutil.copyfile(hap, out / 'entry-unsigned.hap')
+          shutil.copyfile(app, out / 'TallyFold-unsigned.app')
+          PY
+          cd "$RUNNER_TEMP/tallyfold-unsigned"
+          sha256sum entry-unsigned.hap TallyFold-unsigned.app > SHA256SUMS
+          test -s SHA256SUMS
+          sha256sum --check SHA256SUMS
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: harmonyos-unsigned-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/tallyfold-unsigned/entry-unsigned.hap
+            ${{ runner.temp }}/tallyfold-unsigned/TallyFold-unsigned.app
+            ${{ runner.temp }}/tallyfold-unsigned/SHA256SUMS
+          retention-days: 1
+          if-no-files-found: error
+          overwrite: false

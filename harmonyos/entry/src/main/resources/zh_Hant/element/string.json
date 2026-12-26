@@ -1,0 +1,16 @@
+{
+  "string": [
+    { "name": "clear", "value": "清空" },
+    { "name": "hint", "value": "每行一件，多件請重複輸入。區分大小寫。" },
+    { "name": "expected", "value": "應收" },
+    { "name": "received", "value": "實收" },
+    { "name": "compare", "value": "核對" },
+    { "name": "matched", "value": "相符" },
+    { "name": "missing", "value": "短缺" },
+    { "name": "extra", "value": "多收" },
+    { "name": "blank", "value": "請在任一清單中輸入品項。" },
+    { "name": "too_long", "value": "請將這份清單縮短至 50,000 個 UTF-16 程式碼單元以內。" },
+    { "name": "all_match", "value": "全部相符。" },
+    { "name": "preview_limit", "value": "僅顯示前 20 個名稱，統計包含全部品項。" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "string": [
+    { "name": "clear", "value": "Clear" },
+    { "name": "hint", "value": "One item per line. Repeat items for each unit. Case matters." },
+    { "name": "expected", "value": "Expected" },
+    { "name": "received", "value": "Received" },
+    { "name": "compare", "value": "Compare" },
+    { "name": "matched", "value": "Matched" },
+    { "name": "missing", "value": "Missing" },
+    { "name": "extra", "value": "Extra" },
+    { "name": "blank", "value": "Enter an item in either list." },
+    { "name": "too_long", "value": "Shorten this list to 50,000 UTF-16 units or fewer." },
+    { "name": "all_match", "value": "All items match." },
+    { "name": "preview_limit", "value": "Showing the first 20 names. Totals include all items." }
+  ]
+}
