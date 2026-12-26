@@ -56,9 +56,10 @@ jobs:
           from pathlib import Path
 
           def select(folder, suffix):
-              files = list(Path(folder).rglob('*.' + suffix))
-              if len(files) != 1 or not files[0].name.endswith('-unsigned.' + suffix):
-                  raise ValueError(f'Expected one unsigned {suffix} in {folder}, found {files}')
+              files = [p for p in Path(folder).rglob('*-unsigned.' + suffix) if p.is_file()]
+              if len(files) != 1:
+                  outputs = sorted(str(p) for p in Path(folder).rglob('*.' + suffix) if p.is_file())
+                  raise ValueError(f'Expected one unsigned {suffix} in {folder}, found {len(files)}. Outputs: {outputs}')
               return files[0]
 
           def check_crc(package):
